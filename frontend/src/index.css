@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+/* Signature hang-tag notch used on price tags across product cards */
+.tag-notch {
+  position: relative;
+}
+.tag-notch::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  background: theme("colors.paper");
+  border: 1px solid rgba(22, 35, 58, 0.15);
+  border-radius: 9999px;
+  transform: translateY(-50%);
+}
+
+::selection {
+  background: #c98a2c;
+  color: #ecece9;
+}
