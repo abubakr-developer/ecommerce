@@ -1,7 +1,8 @@
-const express = require("express");
+import express from "express";
+import Order from "../models/Order.js";
+import Product from "../models/Product.js";
+
 const router = express.Router();
-const Order = require("../models/Order");
-const Product = require("../models/Product");
 
 // POST /api/orders - place a new order
 // Note: stock is validated then decremented sequentially rather than inside
@@ -102,4 +103,4 @@ router.patch("/:id/status", async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

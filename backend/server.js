@@ -1,11 +1,11 @@
-require("dotenv").config();
-const express = require("express");
-const cors = require("cors");
-const connectDB = require("./config/db");
+import dotenv from "dotenv";
+import express from "express";
+import cors from "cors";
+import connectDB from "./config/db.js";
+import productRoutes from "./routes/products.js";
+import orderRoutes from "./routes/orders.js";
 
-const productRoutes = require("./routes/products");
-const orderRoutes = require("./routes/orders");
-
+dotenv.config();
 const app = express();
 
 connectDB();
