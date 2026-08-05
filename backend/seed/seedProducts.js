@@ -1,6 +1,8 @@
-require("dotenv").config();
-const mongoose = require("mongoose");
-const Product = require("../models/Product");
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+import Product from "../models/Product.js";
+
+dotenv.config();
 
 const products = [
   {
@@ -77,18 +79,35 @@ const products = [
   },
 ];
 
-const seed = async () => {
+export const seedProducts = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/ecommerce");
-    console.log("Connected. Clearing existing products...");
+    if (mongoose.connection.readyState !== 1) {
+      const uri = process.env.MONGO_URI || "mongodb+srv://abubakrdeveloper00_db_user:LCvnLEQtpkEkAItn@cluster0.zhuh9ri.mongodb.net/?appName=Cluster0";
+      await mongoose.connect(uri, {
+        serverSelectionTimeoutMS: 5000,
+      });
+    }
+
+    console.log("Connected. Checking products...");
+
+    const existingCount = await Product.countDocuments();
+    if (existingCount > 0) {
+      console.log(`Products already present (${existingCount}). No seeding required.`);
+      return existingCount;
+    }
+
     await Product.deleteMany({});
     await Product.insertMany(products);
     console.log(`Seeded ${products.length} products.`);
-    process.exit(0);
+    return products.length;
   } catch (err) {
     console.error("Seed error:", err.message);
-    process.exit(1);
+    throw err;
   }
 };
 
-seed();
+if (process.argv[1] && process.argv[1].endsWith("seedProducts.js")) {
+  seedProducts()
+    .then(() => process.exit(0))
+    .catch(() => process.exit(1));
+}
